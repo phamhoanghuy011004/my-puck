@@ -1,16 +1,33 @@
 import type { Config, Slot } from "@puckeditor/core";
 import HeaderBlock from "./app/component/puck/HeaderBlock";
 import NavbarComponent from "./app/component/puck/Navbar";
+import VbplSection from "./app/component/puck/VbplSection";
+import ThongBaoSection from "./app/component/puck/ThongBaoSection";
+import appfooter from "./app/component/puck/appfooter";
 import { Clock4 } from "lucide-react";
+import Appfooter from "./app/component/puck/appfooter";
 
 type ComponentProps = {
   Header: Record<string, unknown>;
   Navbar: Record<string, unknown>;
+  VbplSection: Record<string, unknown>;
+  ThongBaoSection: Record<string, unknown>;
+  appfooter: Record<string, unknown>;
   Grid: {
     numberCol: number;
     gap: number;
     verticalPadding: number;
     children: Slot;
+  };
+  Grid2: {
+    numberCol: number;
+    gap: number;
+    verticalPadding: number;
+    children: Slot;
+    spanCol: number;
+    spanRow: number;
+    width: number;
+    justify: "start" | "center" | "end";
   };
 
   Flex: {
@@ -29,6 +46,17 @@ type ComponentProps = {
     spanRow: number;
     text: string;
   };
+  SupportCard: {
+  imageWidth: number;
+  src: string;
+  text: string;
+  backgroundColor: string;
+  textColor: string;
+};
+  Item: {
+  time: string;
+  title: string;
+};
   Text: {
     textAlign: "left" | "center" | "right";
     title: string;
@@ -79,6 +107,15 @@ export const config: Config<ComponentProps, RootProps> = {
     Navbar: {
       render: () => <NavbarComponent />,
     },
+    VbplSection: {
+      render: () => <VbplSection />,
+    },
+    ThongBaoSection: {
+      render: () => <ThongBaoSection />,
+    },
+    appfooter: {
+      render: () => <Appfooter />,
+    },
     Grid: {
       fields: {
         numberCol: {
@@ -118,6 +155,89 @@ export const config: Config<ComponentProps, RootProps> = {
         );
       },
     },
+    Grid2: {
+      inline: true,
+
+      fields: {
+        numberCol: { type: "number" },
+        gap: { type: "number" },
+        verticalPadding: {
+          type: "number",
+        },
+        children: { type: "slot" },
+        spanCol: {
+          label: "Grid Columns",
+          type: "number",
+        },
+        spanRow: {
+          label: "Grid Rows",
+          type: "number",
+        },
+        width: { type: "number" },
+        justify: {
+          type: "radio",
+          options: [
+            { label: "Start", value: "start" },
+            { label: "Center", value: "center" },
+            { label: "End", value: "end" },
+          ],
+        },
+      },
+
+      defaultProps: {
+        numberCol: 4,
+        gap: 24,
+        verticalPadding: 0,
+        spanCol: 4,
+        spanRow: 1,
+        width: 100,
+        justify: "start",
+        children: [],
+      },
+
+      render: ({
+  children: Children,
+  numberCol,
+  gap,
+  verticalPadding,
+  spanCol = 1,
+  spanRow = 1,
+  puck,
+}) => {
+  return (
+    <Children
+      ref={puck.dragRef}
+      className="container"
+      style={{
+        display: "grid",
+
+        // grid placement (nested)
+        gridColumn: `span ${spanCol}`,
+        gridRow: `span ${spanRow}`,
+
+        // grid layout
+        gridTemplateColumns: `repeat(${numberCol}, 1fr)`,
+        gridAutoRows: "min-content",
+        gridAutoFlow: "row",
+
+        gap: `${gap}px`,
+
+        // ⭐ chỉ padding dọc — ngang do container lo
+        paddingTop: `${verticalPadding}px`,
+        paddingBottom: `${verticalPadding}px`,
+
+        height: "fit-content",
+        alignContent: "start",
+      }}
+    />
+  );
+
+
+},
+
+
+    },
+
     Flex: {
       inline: true,
       fields: {
@@ -208,11 +328,7 @@ export const config: Config<ComponentProps, RootProps> = {
           type: "text",
         },
         size: {
-          type: "select",
-          options: Array.from({ length: 5 }, (_, i) => ({
-            label: `${(i + 1) * 8}px`,
-            value: (i + 1) * 8,
-          })),
+          type: "number",
         },
         spanCol: { type: "number", min: 1, max: 4 },
         spanRow: { type: "number", min: 1, max: 20 },
@@ -244,7 +360,7 @@ export const config: Config<ComponentProps, RootProps> = {
 
     Card: {
       fields: {
-        spanCol: { type: "number", min: 1, max: 4 },
+        spanCol: { type: "number", min: 1, max: 20 },
         spanRow: { type: "number", min: 1, max: 20 },
         text: { type: "text" },
       },
@@ -266,6 +382,181 @@ export const config: Config<ComponentProps, RootProps> = {
         </div>
       ),
     },
+    SupportCard: {
+  inline: true,
+
+  fields: {
+    src: {
+      type: "text",
+      label: "Image file name (ví dụ: icon1.png)",
+    },
+    text: {
+      type: "text",
+    },
+    backgroundColor: {
+      type: "select",
+      options: [
+        { label: "Blue", value: "#0280CD" },
+        { label: "Dark Blue", value: "#014282" },
+        { label: "Gray", value: "#333333" },
+      ],
+    },
+    textColor: {
+      type: "select",
+      options: [
+        { label: "White", value: "#FFFDFD" },
+        { label: "Black", value: "#000000" },
+      ],
+    },
+    imageWidth: {
+      type: "number",
+      label: "Image width (%)",
+    },
+    
+    
+  },
+
+  defaultProps: {
+    src: "icon1.png",
+    text: "Tài liệu hỗ trợ pháp luật cho doanh nghiệp",
+    backgroundColor: "#0280CD",
+    textColor: "#FFFDFD",
+    imageWidth: 40,
+  },
+
+  render: ({
+    src,
+    text,
+    backgroundColor,
+    textColor, 
+    imageWidth,
+    puck,
+  }) => {
+    const SIZE = 154.27;
+
+    return (
+      <div
+        ref={puck.dragRef}
+        style={{
+          // width: SIZE,
+          height: SIZE,
+          backgroundColor,
+          borderRadius: 8,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          boxSizing: "border-box",
+          padding: 16,
+          cursor: "pointer",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/icon/${src}`}
+          alt=""
+          style={{
+            width: `${imageWidth}%`,
+            height: "auto",
+            marginBottom: 16,
+          }}
+        />
+
+        <p
+          style={{
+            fontFamily: "Helvetica Neue",
+            fontWeight: 500,
+            fontSize: 12,
+            lineHeight: "15px",
+            textAlign: "center",
+            color: textColor,
+            
+            margin: 0,
+          }}
+        >
+          {text}
+        </p>
+      </div>
+    );
+  },
+},
+    Item: {
+  inline: true,
+
+  fields: {
+    time: {
+      type: "text",
+      label: "Time",
+    },
+    title: {
+      type: "text",
+      label: "Title",
+    },
+  },
+
+  defaultProps: {
+    time: "10:48",
+    title:
+      "Quy định mức lương chuyên gia tư vấn làm cơ sở cho việc xác định giá gói thầu",
+  },
+
+  render: ({ time, title, puck }) => {
+    return (
+      <div
+        ref={puck.dragRef}
+        style={{
+          height: 49,
+          borderTop: "1px solid #EEEEEE",
+          display: "flex",
+          alignItems: "center",
+          position: "relative",
+          boxSizing: "border-box",
+        }}
+      >
+
+        {/* Time */}
+        <div
+          style={{
+            width: 60,
+            paddingLeft: 10,
+            fontFamily: "Helvetica Neue",
+            fontSize: 14,
+            lineHeight: "22px",
+            color: "#62748D",
+          }}
+        >
+          {time}
+        </div>
+
+
+        {/* Line 19 */}
+        <div
+          style={{
+            width: 1,
+            height: 25,
+            background: "#EEEEEE",
+            marginRight: 10,
+          }}
+        />
+
+
+        {/* Title */}
+        <div
+          style={{
+            fontFamily: "Helvetica Neue",
+            fontWeight: 500,
+            fontSize: 16,
+            color: "#182940",
+            flex: 1,
+          }}
+        >
+          {title}
+        </div>
+
+      </div>
+    );
+  },
+},
     Image: {
       inline: true,
       fields: {
@@ -364,7 +655,7 @@ export const config: Config<ComponentProps, RootProps> = {
         level: "h1",
         size: 30,
         textAlign: "left",
-        verticlePadding: 10,
+        verticlePadding: 0,
         weight: 700,
       },
       render: ({

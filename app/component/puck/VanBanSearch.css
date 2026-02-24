@@ -1,0 +1,208 @@
+.vanban-page {
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* ================= FILTER BAR ================= */
+
+.filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  flex: 1;
+  min-width: 180px;
+}
+
+.filter-item label {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.year-range {
+  flex: 1.2;
+}
+
+.year-group {
+  display: flex;
+  gap: 8px;
+}
+
+.year-group select {
+  flex: 1;
+}
+
+.search-button {
+  background-color: #0280cd;
+  border: none;
+  width: 100px;
+  height: 38px;
+  font-size: 14px;
+  margin-left: auto;
+}
+
+
+/* ================= MAIN CONTENT ================= */
+
+.main-content {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+
+/* ================= TABLE ================= */
+
+.table-section {
+  flex: 3;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+}
+
+
+/* HEADER */
+
+.table-header {
+  display: grid;
+  grid-template-columns: 180px 180px 1fr;
+  background: #0280cd;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  height: 44px;
+  align-items: center;
+}
+
+.table-header div {
+  padding: 0 16px;
+  text-align: center;
+}
+
+/* Line 10 */
+
+.table-header .col-so-ky-hieu {
+  border-right: 1px solid #ffffff;
+}
+
+/* Line 11 */
+
+.table-header .col-ngay {
+  border-right: 1px solid #ffffff;
+}
+
+
+/* BODY */
+
+.table-body {
+  width: 100%;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 180px 180px 1fr;
+  min-height: 83px;
+  align-items: center;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+
+/* Line 10 */
+
+.table-row .col-so-ky-hieu {
+  border-right: 1px solid #d9d9d9;
+}
+
+/* Line 11 */
+
+.table-row .col-ngay {
+  border-right: 1px solid #d9d9d9;
+}
+
+
+.table-row div {
+  padding: 12px 16px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+
+/* màu xen kẽ */
+
+.table-row.odd {
+  background: rgba(5, 63, 145, 0.1);
+}
+
+.bold {
+  font-weight: 700;
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.thongbao-sidebar {
+  flex: 1;
+  min-width: 320px;
+  border: 1px solid #939393;
+  background: #fff;
+  position: relative;
+}
+
+.thongbao-header {
+  background: #0280cd;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+.thongbao-list {
+  padding: 20px 16px;
+  max-height: 333px;
+  overflow-y: auto;
+}
+
+.thongbao-item {
+  font-size: 16px;
+  line-height: 20px;
+  margin-bottom: 24px;
+}
+
+.thongbao-item:not(:last-child) {
+  border-bottom: 1px solid #d9d9d9;
+  padding-bottom: 20px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+
+  .main-content {
+    flex-direction: column;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .search-button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+}
